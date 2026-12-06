@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Беспилотная опасность в Челябинске сейчас — есть ли, когда отбой | Челябинск 74</title>
+<meta name="description" content="Есть ли сейчас беспилотная опасность в Челябинске и когда отбой. Статус обновляется автоматически, плюс отключения воды и света и главные новости города. Оповещения сразу в MAX.">
+<meta property="og:title" content="Беспилотная опасность в Челябинске: есть ли сейчас">
+<meta property="og:description" content="Статус в реальном времени, отключения и главные новости. Тревога и отбой — сразу в MAX.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#0f1b33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f1b33;--mut:#5d6a82;--blue:#2b6cff;--red:#e5383b;--green:#1f9d55;--line:#e3e8f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:#fff;padding:14px 0}
+header .wrap{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2b6cff,#e5383b);display:grid;place-items:center;font-weight:800;font-size:15px}
+header b{font-size:17px}
+h1{font-size:26px;line-height:1.2;margin:22px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.status{display:flex;gap:14px;align-items:center}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;background:#bbb;box-shadow:0 0 0 6px #bbb3}
+.ok .dot{background:var(--green);box-shadow:0 0 0 6px #1f9d5533}
+.on .dot{background:var(--red);box-shadow:0 0 0 6px #e5383b44;animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 11px #e5383b11}}
+.status .t{font-size:20px;font-weight:700}
+.status .m{color:var(--mut);font-size:14px}
+.on{border-color:#f3b1b2;background:#fff6f6}
+.cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:14px;margin:18px 0 6px}
+.cta:active{transform:scale(.99)}
+.cta-note{text-align:center;color:var(--mut);font-size:14px;margin:0 0 10px}
+h2{font-size:19px;margin:0 0 10px}
+ul.news{list-style:none;margin:0;padding:0}
+ul.news li{padding:9px 0;border-top:1px solid var(--line)}
+ul.news li:first-child{border-top:0}
+ul.news time{color:var(--mut);font-size:13px;margin-right:6px}
+.muted{color:var(--mut)}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.perks div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.perks b{display:block;font-size:15px;margin-bottom:2px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
+@media(max-width:560px){.perks{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">74</div><b>Челябинск 74</b><span class="muted" style="color:#9fb0cf;margin-left:auto;font-size:14px">новости и оповещения</span></div></header>
+<main class="wrap">
+  <h1>Беспилотная опасность в Челябинске: есть ли сейчас</h1>
+  <p class="sub">Статус обновляется автоматически. Бот круглосуточно следит за официальными каналами и СМИ региона.</p>
+
+  <div class="card status" id="st-drone"><div class="dot"></div><div><div class="t">Проверяем…</div><div class="m">Беспилотная опасность</div></div></div>
+  <div class="card status" id="st-missile" hidden><div class="dot"></div><div><div class="t"></div><div class="m">Ракетная опасность</div></div></div>
+  <p class="muted" id="upd" style="font-size:13px;margin:-4px 0 0"></p>
+
+  <a class="cta js-sub" href="https://max.ru/channel_chelyabinsk74news" target="_blank" rel="noopener">🔔 Получать тревогу и отбой в MAX</a>
+  <p class="cta-note">Бесплатно. Оповещение приходит сразу, без обновления сайтов.<br>MAX работает, даже когда ограничивают мобильный интернет.</p>
+
+  <div class="perks">
+    <div><b>🚨 Тревога и отбой</b>Как только режим объявили или отменили</div>
+    <div><b>🚰 Отключения</b>Вода, свет, отопление, перекрытия дорог</div>
+    <div><b>📰 Главное за день</b>Только важные новости, без мусора</div>
+  </div>
+
+  <div class="card" id="urgent-card" hidden><h2>Срочное за сутки</h2><ul class="news" id="urgent"></ul></div>
+  <div class="card" id="latest-card" hidden><h2>Последние новости Челябинска</h2><ul class="news" id="latest"></ul></div>
+
+  <a class="cta js-sub" href="https://max.ru/channel_chelyabinsk74news" target="_blank" rel="noopener">Подписаться на «Челябинск 74» в MAX</a>
+
+  <div class="card">
+    <h2>Вопросы</h2>
+    <details><summary>Как узнать об отбое беспилотной опасности в Челябинске?</summary>
+      <p>Отбой объявляют те же официальные источники, что и тревогу. Мы публикуем его в канале «Челябинск 74» в MAX сразу после подтверждения, а статус на этой странице меняется автоматически.</p></details>
+    <details><summary>Что делать при беспилотной опасности?</summary>
+      <p>Оставайтесь в помещении, держитесь подальше от окон. Не снимайте и не публикуйте работу ПВО и последствия атак. Следуйте указаниям экстренных служб. Подробные инструкции публикуют МЧС и Правительство Челябинской области.</p></details>
+    <details><summary>Почему во время тревоги пропадает мобильный интернет?</summary>
+      <p>Во время опасности мобильный интернет в регионе могут ограничивать. Мессенджер MAX в такие периоды обычно продолжает работать, поэтому оповещения мы публикуем именно там.</p></details>
+    <details><summary>Это официальный источник?</summary>
+      <p>Нет. «Челябинск 74» — независимый городской канал. Официально режимы опасности объявляют Правительство Челябинской области и «Пул74». Наш бот следит за ними и за СМИ региона, чтобы вы узнавали обо всём быстрее.</p></details>
+  </div>
+</main>
+<footer class="wrap">Статус на странице формируется автоматически по публикациям официальных каналов и СМИ и может отставать на несколько минут. В экстренной ситуации звоните 112.<br>© Челябинск 74</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Как узнать об отбое беспилотной опасности в Челябинске?","acceptedAnswer":{"@type":"Answer","text":"Отбой публикуется в канале «Челябинск 74» в MAX сразу после подтверждения, статус на странице меняется автоматически."}},
+{"@type":"Question","name":"Что делать при беспилотной опасности?","acceptedAnswer":{"@type":"Answer","text":"Оставайтесь в помещении, держитесь подальше от окон, не снимайте работу ПВО, следуйте указаниям экстренных служб."}},
+{"@type":"Question","name":"Почему во время тревоги пропадает мобильный интернет?","acceptedAnswer":{"@type":"Answer","text":"Во время опасности мобильный интернет могут ограничивать; MAX обычно продолжает работать."}}]}
+</script>
+<script>
+// ===== настройки =====
+var REPO = 'd-putat/chel74', BRANCH = 'status';
+var METRIKA_ID = 0;      // номер счётчика Яндекс Метрики
+var VK_PIXEL_ID = '';    // пиксель VK Рекламы (top-fl-…)
+
+var KIND = {drone: 'Беспилотная опасность', missile: 'Ракетная опасность'};
+function hm(ts) { return new Date(ts * 1000).toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Yekaterinburg'}); }
+function dm(ts) { return new Date(ts * 1000).toLocaleString('ru-RU', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Yekaterinburg'}); }
+function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function ago(ts) { var s = Date.now() / 1000 - ts; if (s < 90) return 'только что'; if (s < 3600) return Math.round(s / 60) + ' мин назад'; return Math.round(s / 3600) + ' ч назад'; }
+
+function paint(d) {
+  ['drone', 'missile'].forEach(function (k) {
+    var a = (d.alerts || {})[k] || {}, el = document.getElementById('st-' + k);
+    el.className = 'card status ' + (a.active ? 'on' : 'ok');
+    if (k === 'missile') el.hidden = !a.active;
+    el.querySelector('.t').textContent = a.active ? 'Объявлена с ' + hm(a.since) : 'Сейчас не объявлена';
+    el.querySelector('.m').textContent = KIND[k] + (a.active ? ' · ' + dm(a.since) : (a.last ? ' · последнее оповещение ' + dm(a.last) : ''));
+  });
+  document.getElementById('upd').textContent = d.updated ? 'Данные обновлены ' + ago(d.updated) + ' · страница проверяет статус каждую минуту' : '';
+  [['urgent', d.urgent], ['latest', d.latest]].forEach(function (x) {
+    var list = x[1] || [];
+    document.getElementById(x[0] + '-card').hidden = !list.length;
+    document.getElementById(x[0]).innerHTML = list.map(function (n) { return '<li><time>' + hm(n.ts) + '</time>' + esc(n.t) + '</li>'; }).join('');
+  });
+  if (d.channel) document.querySelectorAll('.js-sub').forEach(function (a) { a.href = d.channel; });
+}
+function load() {
+  var raw = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/status.json?t=' + Date.now();
+  fetch(raw, {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .catch(function () {
+      return fetch('https://api.github.com/repos/' + REPO + '/contents/status.json?ref=' + BRANCH, {headers: {Accept: 'application/vnd.github.raw+json'}})
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    })
+    .then(paint)
+    .catch(function () { document.getElementById('st-drone').querySelector('.t').textContent = 'Статус временно недоступен'; });
+}
+load();
+setInterval(function () { if (!document.hidden) load(); }, 60000);
+
+// ===== аналитика: цель «subscribe» — клик по кнопке подписки =====
+document.querySelectorAll('.js-sub').forEach(function (a) {
+  a.addEventListener('click', function () {
+    if (METRIKA_ID && window.ym) ym(METRIKA_ID, 'reachGoal', 'subscribe');
+    if (VK_PIXEL_ID && window._tmr) _tmr.push({type: 'reachGoal', id: VK_PIXEL_ID, goal: 'subscribe'});
+  });
+});
+if (METRIKA_ID) {
+  (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date();
+    k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a); })
+  (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+  ym(METRIKA_ID, 'init', {clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true});
+}
+if (VK_PIXEL_ID) {
+  var _tmr = window._tmr || (window._tmr = []);
+  _tmr.push({id: VK_PIXEL_ID, type: 'pageView', start: (new Date()).getTime()});
+  (function (d, w, id) { if (d.getElementById(id)) return; var ts = d.createElement('script'); ts.async = true; ts.id = id;
+    ts.src = 'https://top-fwz1.mail.ru/js/code.js'; var s = d.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ts, s); })(document, window, 'tmr-code');
+}
+</script>
+</body>
+</html>
